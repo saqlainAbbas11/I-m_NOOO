@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Excuse Generator | The Art of Saying "No" with Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .comic-font {
+            font-family: 'Comic Neue', cursive;
+        }
+        .excuse-card {
+            background: white;
+            border-radius: 20px;
+            border-left: 12px solid;
+            transform: rotate(-0.5deg);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .excuse-card:hover {
+            transform: rotate(0.5deg) translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .no-btn {
+            background: linear-gradient(45deg, #FF416C, #FF4B2B);
+            box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3);
+            transition: all 0.3s ease;
+        }
+        .no-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 75, 43, 0.4);
+        }
+        .no-btn:active {
+            transform: translateY(1px);
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #FF416C, #FF4B2B, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 4s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header with funny title -->
+        <header class="text-center mb-10 md:mb-16">
+            <div class="inline-block relative">
+                <div class="absolute -top-6 -left-6 text-4xl bounce">
+                    🙅‍♂️
+                </div>
+                <div class="absolute -top-6 -right-6 text-4xl bounce" style="animation-delay: 0.5s;">
+                    🚫
+                </div>
+                <div class="absolute -bottom-6 -left-8 text-4xl bounce" style="animation-delay: 1s;">
+                    📚
+                </div>
+                <div class="absolute -bottom-6 -right-8 text-4xl bounce" style="animation-delay: 1.5s;">
+                    😴
+                </div>
+                <h1 class="comic-font text-4xl md:text-7xl font-bold gradient-text py-4 px-8 bg-white/90 rounded-2xl shadow-2xl">
+                    Student Excuse Generator
+                </h1>
+                <p class="text-xl md:text-2xl text-white mt-6 font-bold">
+                    When "I can't" just isn't creative enough
+                </p>
+                <div class="flex justify-center mt-4 space-x-2">
+                    <span class="bg-white/20 text-white px-4 py-1 rounded-full">#StudentLife</span>
+                    <span class="bg-white/20 text-white px-4 py-1 rounded-full">#ProcrastinationPro</span>
+                    <span class="bg-white/20 text-white px-4 py-1 rounded-full">#HomeworkAvoider</span>
+                </div>
+
+            </div>
+        </header>
+            <a href="index.html" class="bg-white/20 text-white px-4 py-1 rounded-full mb-3">#Click to GO BACK</a>
+
+
+        <!-- Main content area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Left: Excuse generator -->
+            <div class="lg:col-span-2">
+                <div class="excuse-card p-6 md:p-8 mb-8 border-l-red-500">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-red-100 p-3 rounded-xl mr-4">
+                            <i class="fas fa-comment-slash text-red-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="comic-font text-2xl md:text-3xl font-bold text-gray-800">Your Creative "No"</h2>
+                            <p class="text-gray-600">Generated fresh from the Excuse API</p>
+                        </div>
+                    </div>
+                    
+                    <div id="excuseDisplay" class="min-h-[200px] bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-6 md:p-8 mb-6 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-4">🤔</div>
+                            <p class="text-gray-500 text-lg">Click the button below to get your first creative excuse!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button id="generateExcuse" class="no-btn comic-font text-xl md:text-2xl font-bold text-white py-4 px-8 rounded-2xl flex items-center">
+                            <i class="fas fa-bolt mr-3"></i> Generate Excuse
+                        </button>
+                        
+                        <button id="copyExcuse" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold py-4 px-6 rounded-2xl flex items-center">
+                            <i class="fas fa-copy mr-3"></i> Copy
+                        </button>
+                        
+                        <button id="shareExcuse" class="bg-gradient-to-r from-green-500 to-teal-600 text-white font-bold py-4 px-6 rounded-2xl flex items-center">
+                            <i class="fas fa-share-alt mr-3"></i> Share
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex items-center">
+                            <div class="bg-yellow-100 p-2 rounded-lg mr-3">
+                                <i class="fas fa-lightbulb text-yellow-600"></i>
+                            </div>
+                            <p class="text-gray-700"><span class="font-bold">Pro Tip:</span> Use these excuses responsibly! Maybe don't use them on your final project...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Excuse categories -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl mb-2">🏠</div>
+                        <p class="font-bold">Homework</p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl mb-2">👨‍🏫</div>
+                        <p class="font-bold">Teachers</p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl mb-2">👥</div>
+                        <p class="font-bold">Group Work</p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl mb-2">📅</div>
+                        <p class="font-bold">Deadlines</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Stats and info -->
+            <div class="space-y-8">
+                <!-- Student stats -->
+                <div class="excuse-card p-6 border-l-blue-500">
+                    <h3 class="comic-font text-xl font-bold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-chart-bar text-blue-500 mr-2"></i> Student Stats
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span>Excuses Used This Week</span>
+                            <span class="font-bold text-blue-600">47</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 78%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span>Homework Avoided</span>
+                            <span class="font-bold text-green-600">12</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 60%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span>Teachers Impressed</span>
+                            <span class="font-bold text-purple-600">3</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- How it works -->
+                <div class="excuse-card p-6 border-l-green-500">
+                    <h3 class="comic-font text-xl font-bold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-cogs text-green-500 mr-2"></i> How It Works
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <div class="bg-green-100 text-green-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-1">1</div>
+                            <p>Click "Generate Excuse"</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 text-green-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-1">2</div>
+                            <p>Our AI-powered system creates a unique, hilarious excuse</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 text-green-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-1">3</div>
+                            <p>Use it to gracefully avoid homework, meetings, or responsibilities</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 text-green-800 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-1">4</div>
+                            <p>Become the master of polite rejection!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Top Excuses -->
+                <div class="excuse-card p-6 border-l-yellow-500">
+                    <h3 class="comic-font text-xl font-bold mb-4 text-gray-800 flex items-center">
+                        <i class="fas fa-trophy text-yellow-500 mr-2"></i> Top Excuses
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded mr-2">#1</span>
+                            <p class="text-sm">"My dog ate my homework... then my laptop... and my motivation."</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="bg-gray-100 text-gray-800 text-xs font-bold px-2 py-1 rounded mr-2">#2</span>
+                            <p class="text-sm">"I'm currently experiencing a critical shortage of caffeine."</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded mr-2">#3</span>
+                            <p class="text-sm">"My brain has scheduled an unscheduled maintenance period."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Demo Section -->
+        <div class="excuse-card p-6 md:p-8 mb-12 border-l-purple-500">
+            <h2 class="comic-font text-2xl md:text-3xl font-bold mb-6 text-gray-800 text-center">
+                <i class="fas fa-code text-purple-500 mr-2"></i> Behind the Scenes: The API
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-gray-900 rounded-xl p-5">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-purple-600 text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Request to No-as-a-Service API</h4>
+                    </div>
+                    <div class="text-green-400 font-mono text-sm overflow-x-auto p-4 bg-black/30 rounded-lg">
+                        <span class="text-blue-300">GET</span> https://naas.isalman.dev/no<br>
+                        <span class="text-gray-400">Headers:</span> {<br>
+                        &nbsp;&nbsp;<span class="text-yellow-300">"Authorization"</span>: <span class="text-green-300">"Bearer YOUR_API_KEY"</span><br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-5">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-green-600 text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-reply"></i>
+                        </div>
+                        <h4 class="font-bold text-white">API Response</h4>
+                    </div>
+                    <div class="text-gray-100 font-mono text-sm overflow-x-auto p-4 bg-black/30 rounded-lg">
+                        {<br>
+                        &nbsp;&nbsp;<span class="text-yellow-300">"reason"</span>: <span class="text-green-300">"My brain is currently updating to a new version. Please try again later."</span><br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-gray-700 mb-4">
+                    This project uses the actual <span class="font-bold">No-as-a-Service API</span> with my student API key.
+                    Built for educational purposes and fun!
+                </p>
+                <div class="inline-flex items-center bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full">
+                    <i class="fas fa-user-graduate mr-2"></i>
+                    <span>Student Project by <span class="font-bold">[Your Name Here]</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Funny footer -->
+        <footer class="text-center pt-8 border-t border-white/30">
+            <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="comic-font text-2xl font-bold text-white">Student Excuse Generator</h4>
+                        <p class="text-white/80">When in doubt, generate an excuse!</p>
+                    </div>
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="#" class="text-white hover:text-yellow-300"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-white hover:text-blue-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-red-300"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 p-4 rounded-xl">
+                    <p class="text-white">
+                        <i class="fas fa-graduation-cap text-yellow-300 mr-2"></i>
+                        Made for students, by a Saqlain Abbas. Perfect for presentations, class demos, and avoiding awkward situations!
+                    </p>
+                    <p class="text-white/70 text-sm mt-2">
+                        © 2026 Student Project. All excuses are for entertainment purposes only. 
+                        <span class="italic">(But if they work, let us know!)</span>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Your API configuration
+        const API_URL = 'https://naas.isalman.dev/no';
+        // Note: In a real project, you'd need to handle API keys securely
+        // For demo purposes, we'll use mock data if API fails
+        
+        // DOM Elements
+        const generateBtn = document.getElementById('generateExcuse');
+        const copyBtn = document.getElementById('copyExcuse');
+        const shareBtn = document.getElementById('shareExcuse');
+        const excuseDisplay = document.getElementById('excuseDisplay');
+        
+        // Fallback excuses if API is unavailable
+        const fallbackExcuses = [
+            "My brain is currently updating to version 2.0. Please try again after the reboot.",
+            "I would, but my pet rock needs emotional support right now.",
+            "I've scheduled a critical meeting with my bed that I simply cannot miss.",
+            "My motivation is taking a nap. It said it'll be back in 2-3 business days.",
+            "I'm currently conducting important research on the effects of procrastination.",
+            "My homework got abducted by aliens who said it wasn't creative enough.",
+            "I'm practicing social distancing from my responsibilities.",
+            "My Wi-Fi is allergic to homework today.",
+            "I've reached my daily limit of productive activities. Please try tomorrow.",
+            "My cat is sitting on my keyboard and she's not moving until she gets treats.",
+            "I'm waiting for my inspiration to load. It's at 1% and stuck.",
+            "My brain says yes, but my couch says no, and the couch usually wins.",
+            "I'm currently optimizing my laziness algorithm. Can't interrupt the process.",
+            "My dog ate my homework, then my laptop, and then my motivation.",
+            "I'm in the middle of a critical Netflix binge for my film studies class.",
+        ];
+        
+        // Student-themed excuses
+        const studentExcuses = [
+            "My group partner's hamster died... for the third time this semester.",
+            "I was up all night studying the meaning of life instead of calculus.",
+            "My laptop caught a virus from suspicious educational websites.",
+            "I'm boycotting homework until the cafeteria improves the pizza.",
+            "My printer ran out of ink... and hope.",
+            "I had an allergic reaction to early mornings.",
+            "My notes were written in invisible ink that only appears during finals.",
+            "I was busy creating an app to avoid doing homework.",
+            "The library was closed due to a 'spiritual emergency'.",
+            "My brain is on strike for better working conditions.",
+        ];
+        
+        // Track excuse count
+        let excuseCount = 0;
+        
+        // Generate a random excuse
+        async function generateExcuse() {
+            // Show loading state
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i> Generating...';
+            generateBtn.disabled = true;
+            
+            // Animate the display
+            excuseDisplay.innerHTML = `
+                <div class="text-center w-full">
+                    <div class="inline-block spin text-4xl mb-4">🤔</div>
+                    <p class="text-gray-600">Consulting the excuse database...</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-4">
+                        <div id="loadingBar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Animate loading bar
+            let width = 0;
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingInterval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(loadingInterval);
+                } else {
+                    width += 10;
+                    loadingBar.style.width = width + '%';
+                }
+            }, 150);
+            
+            try {
+                // Try to fetch from the actual API
+                const response = await fetch(API_URL, {
+                    method: 'GET',
+                    headers: {
+                        // If you have an API key, add it here:
+                        // 'Authorization': 'Bearer YOUR_API_KEY_HERE'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayExcuse(data.reason);
+                } else {
+                    // If API fails, use local excuses
+                    throw new Error('API not available');
+                }
+            } catch (error) {
+                // Use local excuses
+                const allExcuses = [...fallbackExcuses, ...studentExcuses];
+                const randomIndex = Math.floor(Math.random() * allExcuses.length);
+                displayExcuse(allExcuses[randomIndex]);
+            }
+            
+            // Update stats
+            excuseCount++;
+            updateStats();
+            
+            // Re-enable button
+            generateBtn.innerHTML = '<i class="fas fa-bolt mr-3"></i> Generate Excuse';
+            generateBtn.disabled = false;
+        }
+        
+        // Display the excuse creatively
+        function displayExcuse(excuse) {
+            // Clear loading animation
+            clearInterval();
+            
+            // Choose a random theme color
+            const colors = ['red', 'blue', 'green', 'purple', 'yellow', 'pink'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Choose a random emoji
+            const emojis = ['🤷‍♂️', '🙅‍♀️', '😅', '🤔', '😴', '📚', '👨‍💻', '🏃‍♂️', '🙈', '🎮'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Display the excuse with style
+            excuseDisplay.innerHTML = `
+                <div class="w-full">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4 floating">${randomEmoji}</div>
+                        <p class="text-gray-500 text-sm">Excuse #${excuseCount + 1} Generated</p>
+                    </div>
+                    <div class="bg-${randomColor}-50 border-l-4 border-${randomColor}-500 p-6 rounded-r-xl">
+                        <p class="text-xl md:text-2xl comic-font text-gray-800 text-center italic">"${excuse}"</p>
+                    </div>
+                    <div class="mt-6 flex justify-center space-x-4">
+                        <div class="text-center">
+                            <div class="text-${randomColor}-500 text-2xl"><i class="fas fa-clock"></i></div>
+                            <p class="text-xs text-gray-600">Fresh</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-${randomColor}-500 text-2xl"><i class="fas fa-brain"></i></div>
+                            <p class="text-xs text-gray-600">Creative</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-${randomColor}-500 text-2xl"><i class="fas fa-graduation-cap"></i></div>
+                            <p class="text-xs text-gray-600">Student Approved</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Launch confetti for special excuses
+            if (excuseCount % 5 === 0) {
+                launchConfetti();
+            }
+        }
+        
+        // Update stats display
+        function updateStats() {
+            // In a real app, you would update the stats here
+            // For now, we'll just animate the stats bars
+            const bars = document.querySelectorAll('.bg-blue-600, .bg-green-600, .bg-purple-600');
+            bars.forEach(bar => {
+                const currentWidth = parseInt(bar.style.width);
+                if (currentWidth < 90) {
+                    bar.style.width = (currentWidth + 5) + '%';
+                }
+            });
+        }
+        
+        // Copy excuse to clipboard
+        copyBtn.addEventListener('click', function() {
+            const excuseText = document.querySelector('#excuseDisplay .italic');
+            if (excuseText) {
+                const textToCopy = excuseText.textContent.replace(/"/g, '');
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    // Show success
+                    const originalHtml = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check mr-3"></i> Copied!';
+                    copyBtn.classList.remove('from-blue-500', 'to-purple-600');
+                    copyBtn.classList.add('from-green-500', 'to-teal-600');
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalHtml;
+                        copyBtn.classList.remove('from-green-500', 'to-teal-600');
+                        copyBtn.classList.add('from-blue-500', 'to-purple-600');
+                    }, 2000);
+                });
+            }
+        });
+        
+        // Share excuse
+        shareBtn.addEventListener('click', function() {
+            const excuseText = document.querySelector('#excuseDisplay .italic');
+            if (excuseText && navigator.share) {
+                navigator.share({
+                    title: 'My Creative Student Excuse',
+                    text: excuseText.textContent,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                alert('Excuse copied! Share it with your classmates!');
+            }
+        });
+        
+        // Confetti effect
+        function launchConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+        
+        // Generate first excuse on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                generateExcuse();
+            }, 1000);
+        });
+        
+        // Attach event listener to generate button
+        generateBtn.addEventListener('click', generateExcuse);
+        
+        // Easter egg: Press 'N' to generate new excuse
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'n' || e.key === 'N') {
+                generateExcuse();
+            }
+        });
+    </script>
+</body>
+</html>
